@@ -1554,4 +1554,458 @@
               <button type="button" class="copy-btn" data-copy="haianh17tp@gmail.com" data-i18n="contact.copy">Sao chép</button>
             </div>
 
-            <div 
+            <div class="contact-item">
+              <div>
+                <span class="contact-label" data-i18n="contact.phoneLabel">Điện thoại</span>
+                <a href="tel:0969754866" class="contact-value">0969754866</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="0969754866" data-i18n="contact.copy">Sao chép</button>
+            </div>
+          </div>
+
+          <div class="contact-cta-card reveal" style="--delay: 120ms">
+            <div>
+              <h3 data-i18n="contact.ctaTitle">Sẵn sàng đóng góp &amp; học hỏi trong đội ngũ Marketing</h3>
+              <p style="margin-top:10px;" data-i18n="contact.ctaDesc">
+                Nếu anh/chị đang tìm kiếm sinh viên năm 2 năng động, chủ động và có nền tảng Content / Influencer Marketing, rất mong có cơ hội được trao đổi trực tiếp.
+              </p>
+            </div>
+            <div>
+              <a
+                href="mailto:haianh17tp@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20c%C6%A1%20h%E1%BB%99i%20Marketing%20-%20V%C5%A9%20H%E1%BA%A3i%20Anh"
+                class="btn btn-primary"
+                data-i18n="contact.emailBtn"
+              >
+                Gửi Email ngay
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Vũ Hải Anh — <span data-i18n="footer.sub">Digital Marketing Portfolio.</span>
+    </div>
+  </footer>
+
+  <!-- ================= PROJECT DETAIL MODAL ================= -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Đóng cửa sổ">×</button>
+      <span class="section-eyebrow" id="modalMeta">Chi tiết hoạt động</span>
+      <h3 class="section-title" id="modalTitle" style="font-size:1.75rem;margin:8px 0 16px;"></h3>
+      <ul class="timeline-bullets" id="modalBullets" style="margin-bottom:22px;"></ul>
+      <div class="tags" id="modalTags"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Năm hiện tại ở Footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 2. Dữ liệu song ngữ (100% bám sát thông tin trong CV)
+    const translations = {
+      vi: {
+        pageTitle: "Vũ Hải Anh — Portfolio Digital Marketing | Sinh viên Đại học Ngoại thương",
+        "nav.about": "Giới thiệu",
+        "nav.skills": "Kỹ năng",
+        "nav.projects": "Dự án",
+        "nav.experience": "Kinh nghiệm",
+        "nav.education": "Học vấn",
+        "nav.contact": "Liên hệ",
+        "hero.badge": "Tìm kiếm vị trí trong ngành Marketing",
+        "hero.role": "Sinh viên năm 2 ngành Digital Marketing — Đại học Ngoại thương",
+        "hero.intro": "Yêu thích việc biến ý tưởng thành những nội dung gần gũi với giới trẻ, xây dựng thương hiệu và thấu hiểu tâm lý người tiêu dùng thông qua nền tảng truyền thông CLB và Influencer Marketing.",
+        "hero.downloadCv": "Tải CV",
+        "hero.contactBtn": "Liên hệ trao đổi",
+        "hero.stat1": "Ngoại ngữ thành thạo",
+        "hero.stat2": "Follower cộng đồng CLB",
+        "hero.stat3": "Tăng trưởng tự nhiên",
+        "hero.artLeft": "<strong>Định hướng:</strong> Giáo dục • Sức khỏe • Con người",
+        "about.eyebrow": "01 / Giới thiệu",
+        "about.title": "Về mình & Mục tiêu nghề nghiệp",
+        "about.p1": "Là sinh viên năm 2 ngành Digital Marketing tại Trường Đại học Ngoại thương (Foreign Trade University), mình yêu thích việc biến ý tưởng thành những nội dung gần gũi với giới trẻ, xây dựng thương hiệu và nghiên cứu tâm lý người tiêu dùng.",
+        "about.p2": "Nền tảng làm truyền thông cho các CLB, sự kiện sinh viên cùng cơ hội làm việc trong ngành Influencer Marketing đã giúp mình xây dựng nền tảng vững chắc về xây dựng kênh, lập kế hoạch nội dung và làm việc nhóm.",
+        "about.p3": "Mình mong muốn phát triển thành một Marketer chuyên nghiệp trong lĩnh vực giáo dục, chăm sóc sức khỏe và phát triển con người — nơi những gì mình làm có thể giúp ích thiết thực cho khách hàng.",
+        "about.f1Title": "Nền tảng thực chiến",
+        "about.f1Desc": "Xây dựng kênh truyền thông CLB, sản xuất bài viết viral và điều phối đội ngũ nội dung.",
+        "about.f2Title": "Influencer Marketing",
+        "about.f2Desc": "Kết nối nhãn hàng với UGC Creators tại thị trường Mỹ và làm việc qua Email Marketing.",
+        "about.f3Title": "Lĩnh vực hướng tới",
+        "about.f3Desc": "Giáo dục, chăm sóc sức khỏe và phát triển con người.",
+        "skills.eyebrow": "02 / Kỹ năng",
+        "skills.title": "Năng lực & Tác phong làm việc",
+        "skills.c1Title": "Chuyên môn & Công cụ",
+        "skills.c1Item1": "Sáng tạo nội dung và quản lý kênh",
+        "skills.c1Item2": "Lập kế hoạch nội dung & truyền tải thông điệp dự án",
+        "skills.c1Item3": "Email Marketing & kết nối UGC Creators",
+        "skills.c1Item4": "Sử dụng thành thạo công cụ quản lý công việc",
+        "skills.c2Title": "Tư duy & Thái độ",
+        "skills.c2Item1": "Tính chủ động trong công việc",
+        "skills.c2Item2": "Tư duy thực thi",
+        "skills.c2Item3": "Linh hoạt và có trách nhiệm với công việc được giao",
+        "skills.c2Item4": "Tinh thần cầu tiến, sẵn sàng lắng nghe và học hỏi",
+        "skills.c3Title": "Ngoại ngữ & Phối hợp",
+        "skills.c3Item1": "Làm việc nhóm & điều phối đội ngũ sản xuất nội dung",
+        "skills.c3Item2": "Làm việc với các bên liên quan, theo dõi tiến độ rõ ràng",
+        "skills.ieltsLabel": "Chứng chỉ ngoại ngữ",
+        "projects.eyebrow": "03 / Dự án & Hoạt động nổi bật",
+        "projects.title": "Dấu ấn triển khai thực tế",
+        "projects.p1Title": "Kết nối Thương hiệu & UGC Creators Thị trường Mỹ",
+        "projects.p1Desc": "Nghiên cứu sự phù hợp giữa giá trị nhãn hàng và nhu cầu khán giả trước khi gửi đề xuất hợp tác; trao đổi qua Email Marketing và theo dõi tiến độ rõ ràng với khách hàng.",
+        "projects.p2Period": "2025 – nay • FTU Media Club",
+        "projects.p2Title": "Sản xuất Nội dung Viral trên Hệ sinh thái Yo!News",
+        "projects.p2Desc": "Xây dựng nội dung cho các kênh truyền thông, tạo công cụ và thiết kế sản xuất các bài viết viral hướng tới sinh viên và giới trẻ trên Page Yo!News, Website Yo!News.",
+        "projects.p3Period": "2023 – 2025 • CLB Tình nguyện & Sự kiện",
+        "projects.p3Title": "Chiến dịch Truyền thông & Tăng trưởng Cộng đồng",
+        "projects.p3Desc": "Phụ trách xây dựng nội dung đa kênh, quảng bá hình ảnh sự kiện và điều phối đội ngũ sản xuất nội dung. Đạt hơn 2.500 follower với tăng trưởng tự nhiên 40%.",
+        "projects.tagChannel": "Quản lý kênh",
+        "projects.tagCoord": "Điều phối đội ngũ",
+        "projects.tagKpi": "KPI Tương tác",
+        "projects.viewDetail": "Xem chi tiết →",
+        "projects.discuss": "Trao đổi thêm",
+        "projects.requestSample": "Yêu cầu mẫu bài",
+        "exp.eyebrow": "04 / Kinh nghiệm làm việc",
+        "exp.title": "Hành trình & Vai trò đảm nhiệm",
+        "exp.e1b1": "Hỗ trợ kết nối thương hiệu với các nhà sáng tạo nội dung (UGC Creators) tại thị trường Mỹ, tìm hiểu sự phù hợp giữa giá trị nhãn hàng và nhu cầu khán giả trước khi gửi đề xuất hợp tác.",
+        "exp.e1b2": "Kinh nghiệm làm việc qua email Marketing với các nhãn hàng, theo dõi tiến độ và cập nhật thông tin rõ ràng với khách.",
+        "exp.e2Date": "2025 – nay",
+        "exp.e2Org": "Ban Nội dung CLB Truyền thông Yo!News (FTU Media Club)",
+        "exp.e2b1": "Chịu trách nhiệm xây dựng nội dung các kênh truyền thông, tạo công cụ và thiết kế sản xuất các bài viết viral hướng tới sinh viên nói riêng và giới trẻ nói chung (Page Yo!News, Website Yo!News...).",
+        "exp.e3Role": "Trưởng ban Truyền thông",
+        "exp.e3Org": "CLB Tình nguyện & Sự kiện khối chuyên",
+        "exp.e3b1": "Phụ trách xây dựng nội dung các kênh truyền thông, quảng bá hình ảnh và truyền tải thông điệp của dự án, sự kiện.",
+        "exp.e3b2": "Làm việc với các bên liên quan, đạt KPI về tương tác, tiếp cận và số lượng người theo dõi. Cộng đồng đạt hơn 2.500 follower, tăng trưởng tự nhiên 40%.",
+        "exp.e3b3": "Điều phối đội ngũ sản xuất nội dung để phát triển nội dung phục vụ các chiến dịch truyền thông tổng thể.",
+        "edu.eyebrow": "05 / Học vấn",
+        "edu.title": "Nền tảng đào tạo",
+        "edu.school": "Foreign Trade University (Đại học Ngoại thương)",
+        "edu.major": "Sinh viên ngành Digital Marketing",
+        "edu.period": "2025 – nay",
+        "contact.eyebrow": "06 / Liên hệ",
+        "contact.title": "Kết nối cho cơ hội Marketing",
+        "contact.copy": "Sao chép",
+        "contact.copied": "Đã chép",
+        "contact.phoneLabel": "Điện thoại",
+        "contact.ctaTitle": "Sẵn sàng đóng góp & học hỏi trong đội ngũ Marketing",
+        "contact.ctaDesc": "Nếu anh/chị đang tìm kiếm sinh viên năm 2 năng động, chủ động và có nền tảng Content / Influencer Marketing, rất mong có cơ hội được trao đổi trực tiếp.",
+        "contact.emailBtn": "Gửi Email ngay",
+        "footer.sub": "Digital Marketing Portfolio."
+      },
+      en: {
+        pageTitle: "Vu Hai Anh — Digital Marketing Portfolio | Foreign Trade University",
+        "nav.about": "About",
+        "nav.skills": "Skills",
+        "nav.projects": "Projects",
+        "nav.experience": "Experience",
+        "nav.education": "Education",
+        "nav.contact": "Contact",
+        "hero.badge": "Seeking opportunities in Marketing",
+        "hero.role": "Year 2 Digital Marketing Student — Foreign Trade University",
+        "hero.intro": "Passionate about turning ideas into youth-friendly content, brand building, and understanding consumer psychology through student club communications and Influencer Marketing experience.",
+        "hero.downloadCv": "Download CV",
+        "hero.contactBtn": "Get in touch",
+        "hero.stat1": "English Proficiency",
+        "hero.stat2": "Club Community Followers",
+        "hero.stat3": "Organic Growth",
+        "hero.artLeft": "<strong>Focus:</strong> Education • Healthcare • Human Development",
+        "about.eyebrow": "01 / About",
+        "about.title": "About Me & Career Objective",
+        "about.p1": "As a second-year Digital Marketing student at Foreign Trade University (FTU), I enjoy transforming ideas into relatable content for young audiences, building brands, and exploring consumer psychology.",
+        "about.p2": "My background in communications for student clubs and events, alongside hands-on experience in Influencer Marketing, has given me a solid foundation in channel building, content planning, and teamwork.",
+        "about.p3": "I aspire to grow into a Marketing professional in the fields of education, healthcare, and human development — where my work can bring meaningful value to customers.",
+        "about.f1Title": "Hands-on Foundation",
+        "about.f1Desc": "Building club communication channels, producing viral articles, and coordinating content teams.",
+        "about.f2Title": "Influencer Marketing",
+        "about.f2Desc": "Connecting brands with US-based UGC Creators and managing outreach via Email Marketing.",
+        "about.f3Title": "Target Industries",
+        "about.f3Desc": "Education, healthcare, and human development.",
+        "skills.eyebrow": "02 / Skills",
+        "skills.title": "Capabilities & Work Ethic",
+        "skills.c1Title": "Expertise & Tools",
+        "skills.c1Item1": "Content creation and channel management",
+        "skills.c1Item2": "Content planning & project message delivery",
+        "skills.c1Item3": "Email Marketing & UGC Creator outreach",
+        "skills.c1Item4": "Proficient in task management tools",
+        "skills.c2Title": "Mindset & Attitude",
+        "skills.c2Item1": "Proactive approach to work",
+        "skills.c2Item2": "Execution-oriented mindset",
+        "skills.c2Item3": "Flexible and accountable for assigned tasks",
+        "skills.c2Item4": "Growth mindset, eager to listen and learn",
+        "skills.c3Title": "Language & Collaboration",
+        "skills.c3Item1": "Teamwork & coordinating content production teams",
+        "skills.c3Item2": "Working with stakeholders and tracking progress clearly",
+        "skills.ieltsLabel": "Language Certificate",
+        "projects.eyebrow": "03 / Featured Projects & Activities",
+        "projects.title": "Practical Initiatives",
+        "projects.p1Title": "Brand & US UGC Creator Matching",
+        "projects.p1Desc": "Researched alignment between brand values and audience needs before sending collaboration proposals; coordinated via Email Marketing with clear progress updates.",
+        "projects.p2Period": "2025 – present • FTU Media Club",
+        "projects.p2Title": "Viral Content Production on Yo!News Ecosystem",
+        "projects.p2Desc": "Built content for communication channels, created tools, and designed/produced viral articles targeting students and youth on Yo!News Page and Website.",
+        "projects.p3Period": "2023 – 2025 • Volunteering & Events Club",
+        "projects.p3Title": "Communications Campaign & Community Growth",
+        "projects.p3Desc": "Managed multi-channel content, promoted event branding, and coordinated the content team. Reached over 2,500 followers with 40% organic growth.",
+        "projects.tagChannel": "Channel Management",
+        "projects.tagCoord": "Team Coordination",
+        "projects.tagKpi": "Engagement KPIs",
+        "projects.viewDetail": "View details →",
+        "projects.discuss": "Let's discuss",
+        "projects.requestSample": "Request samples",
+        "exp.eyebrow": "04 / Work Experience",
+        "exp.title": "Timeline & Responsibilities",
+        "exp.e1b1": "Supported matching brands with content creators (UGC Creators) in the US market, researching alignment between brand values and audience needs prior to outreach.",
+        "exp.e1b2": "Experienced in communicating with brands via Email Marketing, tracking progress, and providing clear client updates.",
+        "exp.e2Date": "2025 – present",
+        "exp.e2Org": "Content Department, Yo!News Media Club (FTU Media Club)",
+        "exp.e2b1": "Responsible for creating content across communication channels, building tools, and designing/producing viral posts tailored to students and young audiences (Yo!News Page, Yo!News Website...).",
+        "exp.e3Role": "Head of Communications",
+        "exp.e3Org": "Specialized High School Volunteering & Events Club",
+        "exp.e3b1": "In charge of creating content for communication channels, promoting brand image, and conveying project and event messages.",
+        "exp.e3b2": "Collaborated with stakeholders to meet KPIs for engagement, reach, and follower count. Grew the community to over 2,500 followers with 40% organic growth.",
+        "exp.e3b3": "Coordinated the content production team to develop assets for integrated communication campaigns.",
+        "edu.eyebrow": "05 / Education",
+        "edu.title": "Academic Background",
+        "edu.school": "Foreign Trade University",
+        "edu.major": "Digital Marketing Student",
+        "edu.period": "2025 – present",
+        "contact.eyebrow": "06 / Contact",
+        "contact.title": "Connect for Marketing Opportunities",
+        "contact.copy": "Copy",
+        "contact.copied": "Copied",
+        "contact.phoneLabel": "Phone",
+        "contact.ctaTitle": "Ready to contribute & grow within a Marketing team",
+        "contact.ctaDesc": "If you are looking for a proactive second-year student with hands-on Content and Influencer Marketing experience, I would love to connect.",
+        "contact.emailBtn": "Send Email",
+        "footer.sub": "Digital Marketing Portfolio."
+      }
+    };
+
+    const projectDetailsByLang = {
+      vi: [
+        {
+          meta: "05/2026 – 10/2026 • Orange Tree VA - Influencer Marketing Agency",
+          title: "Virtual Assistant — Kết nối Thương hiệu & UGC Creators",
+          bullets: [
+            "Hỗ trợ kết nối thương hiệu với các nhà sáng tạo nội dung (UGC Creators) tại thị trường Mỹ.",
+            "Tìm hiểu sự phù hợp giữa giá trị nhãn hàng và nhu cầu khán giả trước khi gửi đề xuất hợp tác.",
+            "Làm việc qua Email Marketing với các nhãn hàng, theo dõi tiến độ và cập nhật thông tin rõ ràng với khách."
+          ],
+          tags: ["Influencer Marketing", "UGC Creators", "Email Marketing", "Quản lý tiến độ"]
+        },
+        {
+          meta: "2025 – nay • Ban Nội dung CLB Truyền thông Yo!News (FTU Media Club)",
+          title: "Content Creator & Strategist — Hệ sinh thái Yo!News",
+          bullets: [
+            "Chịu trách nhiệm xây dựng nội dung các kênh truyền thông của CLB.",
+            "Tạo công cụ và thiết kế sản xuất các bài viết viral hướng tới sinh viên nói riêng và giới trẻ nói chung.",
+            "Triển khai nội dung trên các kênh như Page Yo!News, Website Yo!News..."
+          ],
+          tags: ["Content Strategy", "Thiết kế & Sản xuất", "Page Yo!News", "Website Yo!News"]
+        },
+        {
+          meta: "2023 – 2025 • CLB Tình nguyện & Sự kiện khối chuyên",
+          title: "Trưởng ban Truyền thông — Chiến dịch Cộng đồng",
+          bullets: [
+            "Phụ trách xây dựng nội dung các kênh truyền thông, quảng bá hình ảnh và truyền tải thông điệp của dự án, sự kiện.",
+            "Làm việc với các bên liên quan, đạt KPI về tương tác, tiếp cận và số lượng người theo dõi.",
+            "Cộng đồng đạt hơn 2.500 follower, tăng trưởng tự nhiên 40%.",
+            "Điều phối đội ngũ sản xuất nội dung để phát triển nội dung phục vụ các chiến dịch truyền thông tổng thể."
+          ],
+          tags: ["Quản lý kênh", "Điều phối đội ngũ", "2.500+ Followers", "+40% Organic"]
+        }
+      ],
+      en: [
+        {
+          meta: "05/2026 – 10/2026 • Orange Tree VA - Influencer Marketing Agency",
+          title: "Virtual Assistant — Brand & UGC Creator Matching",
+          bullets: [
+            "Supported connecting brands with content creators (UGC Creators) in the US market.",
+            "Researched alignment between brand values and audience needs before sending collaboration proposals.",
+            "Worked via Email Marketing with brands, tracking progress and providing clear updates to clients."
+          ],
+          tags: ["Influencer Marketing", "UGC Creators", "Email Marketing", "Progress Tracking"]
+        },
+        {
+          meta: "2025 – present • Content Department, Yo!News Media Club (FTU Media Club)",
+          title: "Content Creator & Strategist — Yo!News Ecosystem",
+          bullets: [
+            "Responsible for building content across the club's communication channels.",
+            "Created tools and designed/produced viral posts targeting students and young audiences.",
+            "Published content across channels such as Yo!News Page and Yo!News Website."
+          ],
+          tags: ["Content Strategy", "Design & Production", "Yo!News Page", "Yo!News Website"]
+        },
+        {
+          meta: "2023 – 2025 • Specialized High School Volunteering & Events Club",
+          title: "Head of Communications — Community Campaign",
+          bullets: [
+            "In charge of building communication channel content, promoting branding, and delivering project/event messages.",
+            "Collaborated with stakeholders and achieved KPIs in engagement, reach, and followers.",
+            "Community reached over 2,500 followers with 40% organic growth.",
+            "Coordinated the content production team to develop content for integrated campaigns."
+          ],
+          tags: ["Channel Management", "Team Coordination", "2,500+ Followers", "+40% Organic"]
+        }
+      ]
+    };
+
+    let currentLang = localStorage.getItem("portfolio-lang") || "vi";
+    const langToggle = document.getElementById("langToggle");
+    const langLabel = document.getElementById("langLabel");
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("portfolio-lang", lang);
+      document.documentElement.lang = lang;
+      document.title = translations[lang].pageTitle;
+      langLabel.textContent = lang === "vi" ? "EN" : "VI";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key] !== undefined) {
+          if (key === "hero.artLeft") {
+            el.innerHTML = translations[lang][key];
+          } else {
+            el.textContent = translations[lang][key];
+          }
+        }
+      });
+    }
+
+    langToggle.addEventListener("click", () => {
+      applyLanguage(currentLang === "vi" ? "en" : "vi");
+    });
+
+    applyLanguage(currentLang);
+
+    // 3. Dark Mode
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("portfolio-theme", theme);
+      themeIcon.innerHTML =
+        theme === "dark"
+          ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>';
+    }
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // 4. Mobile Navigation Drawer
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // 5. Hiệu ứng nhẹ khi cuộn (IntersectionObserver) & Active Nav Highlight
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    const sections = document.querySelectorAll("main section[id]");
+    const navAnchors = document.querySelectorAll(".nav-links a");
+    if ("IntersectionObserver" in window) {
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              navAnchors.forEach((a) => {
+                a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: "-40% 0px -50% 0px" }
+      );
+      sections.forEach((sec) => navObserver.observe(sec));
+    }
+
+    // 6. Nút Tải CV
+    document.getElementById("downloadCvBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // 7. Sao chép Email & Số điện thoại
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy");
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = translations[currentLang]["contact.copied"];
+          setTimeout(() => {
+            btn.textContent = translations[currentLang]["contact.copy"];
+          }, 1600);
+        } catch {
+          window.prompt("Copy:", text);
+        }
+      });
+    });
+
+    // 8. Modal Chi tiết Dự án (đồng bộ theo ngôn ngữ VI / EN)
+    const modal = document.getElementById("projectModal");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBullets = document.getElementById("modalBullets");
+    const modalTags = document.getElementById("modalTags");
+
+    document.querySelectorAll("[data-project]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-project"));
+        const item = projectDetailsByLang[currentLang][idx];
+        modalMeta.textContent = item.meta;
+        modalTitle.textContent = item.title;
+        modalBullets.innerHTML = item.bullets.map((b) => `<li>${b}</li>`).join("");
+        modalTags.innerHTML = item.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+        modal.classList.add("open");
+      });
+    });
+
+    document.getElementById("modalClose").addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
